@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sohye Yang</title>
+<meta name="description" content="Portfolio of Sohye Yang. Business analytics case studies on an online shop funnel, a Google Ads pilot, travel insurance targeting and a crowdfunding launch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--se:Newsreader,"Times New Roman",Times,serif;--sa:Figtree,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#fdfcfe,#19161f);--ink:light-dark(#2e2939,#ece8f4);--mute:light-dark(#6b6479,#aca4bd);--line:light-dark(#e7e2ef,#39334a);--soft:light-dark(#f6f3fb,#221e2c);--hot:light-dark(#5e3f9e,#b69ff0);--dim:light-dark(#d2c8e6,#514869);--mass:light-dark(#dcd1f3,#46376e);--on:light-dark(#2f2348,#f1ecfb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--se);font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--se);font-weight:600;line-height:1.14;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,38px)}
+p{margin:0 0 14px;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+[hidden]{display:none!important}
+nav{display:flex;justify-content:space-between;gap:20px;padding:14px max(5vw,16px);font-weight:600;font-size:15px}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav div{display:flex;gap:clamp(16px,3vw,32px)}
+
+/* first screen: the funnel is the picture, the text sits above its short columns */
+.hero{display:grid;grid-template-columns:minmax(0,31fr) minmax(0,69fr);min-height:min(76vh,680px)}
+.col1{background:var(--mass);color:var(--on);padding:18px max(18px,1.6vw) 18px max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero .n{font:600 clamp(23px,3.6vw,46px)/1.1 var(--se);display:block}
+.hero small{font-size:clamp(13px,1.2vw,16px);line-height:1.35;display:block;font-weight:500}
+.right{display:flex;flex-direction:column;justify-content:space-between;padding-left:clamp(18px,3.4vw,56px)}
+.intro{padding:clamp(8px,3vw,36px) max(5vw,16px) 34px 0}
+.intro h1{font-size:clamp(38px,6vw,78px);line-height:1.02}
+.intro p{font-size:clamp(18px,2vw,25px);line-height:1.38;margin:clamp(14px,2vw,26px) 0 0;max-width:27em}
+.intro .key{font-size:clamp(23px,3vw,38px);font-weight:600;color:var(--hot);letter-spacing:-.015em;line-height:1.15;margin-top:clamp(10px,1.4vw,18px)}
+.short{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,30px);align-items:end;height:42%;min-height:190px;padding-right:max(5vw,16px)}
+.short>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.short i{display:block;background:var(--mass);margin-top:10px}
+.src{padding:12px max(5vw,16px) 0;font-size:14px;color:var(--mute)}
+.src p{margin:0;max-width:none}
+
+nav,.src,.chips,.meta,.card dt,.sub,.bars,table,figcaption,.role,.go,.next,.hero small,.nums span,.facts dt{font-family:var(--sa)}
+.sec h3{font-size:22px}.card dl{font-size:17.5px}.intro .key{font-style:italic;font-weight:500}
+/* project list */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,34px);margin-top:34px}
+.card{display:flex;flex-direction:column;text-decoration:none}
+.pre{background:var(--soft);border-radius:10px;padding:8px;margin-bottom:18px}.pre svg{display:block;width:100%;height:auto}
+.pre text{font:14px var(--sa);fill:var(--mute)}.pre .t{font-weight:500}.pre .v{font-size:19px;font-weight:600;fill:var(--ink)}
+.pre .ax{stroke:var(--dim)}.pre .b0{fill:var(--dim)}.pre .b1{fill:var(--hot)}.pre .rnd{stroke:var(--mute);stroke-dasharray:5 5}.pre .mdl{fill:none;stroke:var(--hot);stroke-width:3;stroke-linejoin:round}.pre .d{fill:var(--hot);stroke:var(--soft);stroke-width:2}
+.card h3{font-size:23px;line-height:1.25}.card:hover h3{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:5px}
+.card dl{margin:16px 0 4px;line-height:1.5}.card dt{color:var(--hot);font-weight:600;font-size:15px}.card dd{margin:0 0 12px}
+.card .go{margin-top:auto;padding-top:4px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:4px 0 16px}.chips li{background:var(--mass);color:var(--on);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:500;margin:0}
+.case .chips{margin:22px 0 0}
+.meta{color:var(--mute);font-size:15px;margin:10px 0 0}
+.go{font-weight:600;text-decoration:underline}
+
+.tint{background:var(--soft)}
+.led{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,44px);margin:44px 0 0}
+.big{font:600 clamp(60px,8vw,104px)/1 var(--se);color:var(--hot);display:block;margin-bottom:14px}
+.swin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px clamp(28px,4vw,60px);margin-top:34px;align-items:start}.swin h3{font-size:22px;margin-bottom:10px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pics figure{margin:0}.pics img{padding:0;border:0}
+.led dt{font-weight:600;padding-top:15px;border-top:1px solid var(--line)}
+.led dd{margin:2px 0 16px;color:var(--mute)}
+
+.about{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about h2{margin-bottom:18px}
+.facts{display:grid;grid-template-columns:8.5em minmax(0,1fr);margin:26px 0 0;border-top:1px solid var(--line)}
+.facts dt,.facts dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}.facts dt{color:var(--mute)}
+footer{background:var(--mass);color:var(--on)}
+footer h2{margin-bottom:16px}footer p{margin:0 0 4px;font-size:19px}
+
+/* case pages */
+.case header{padding:clamp(20px,3vw,44px) max(5vw,16px) clamp(34px,4vw,60px)}
+.case h1{font-size:clamp(30px,4vw,50px);max-width:19em;line-height:1.14}
+.case .lede{font-size:clamp(18px,1.8vw,22px);line-height:1.45;margin:18px 0 0;max-width:38em}
+.role{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 36px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.role b{display:block;color:var(--mute);font-weight:500;font-size:15px}
+.nums{background:var(--mass);color:var(--on)}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,4vw,60px)}
+.nums.band{padding-block:clamp(24px,3vw,40px)}
+.nums b{font:600 clamp(26px,4vw,50px)/1.1 var(--se);display:block}
+.nums span{font-size:clamp(14px,1.2vw,16px);line-height:1.35;display:block;font-weight:500;margin-top:4px}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px clamp(28px,5vw,80px);padding:38px 0;border-top:1px solid var(--line)}
+.sec:first-child{border:0;padding-top:0}
+.sec h2{font-size:clamp(22px,2vw,26px)}
+.sec ul{margin:0 0 14px;padding-left:20px;max-width:66ch}.sec li{margin-bottom:9px}
+.sec h3{margin:34px 0 6px}.sec h3:first-child{margin-top:0}
+.sub{color:var(--mute);font-size:15px;margin-bottom:14px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 16px;align-items:center;margin:0 0 22px;font-size:15.5px}
+.bars div{display:flex;align-items:center;gap:10px}
+.bars i{height:22px;background:var(--dim);border-radius:0 6px 6px 0;flex:none}
+.bars .h i{background:var(--hot)}.bars .h b{font-weight:700}.bars b{font-weight:500;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px 44px}
+.note{background:var(--soft);padding:18px 20px;margin:4px 0 0}.note p:last-child{margin:0}
+pre{overflow-x:auto;background:var(--soft);padding:18px 20px;margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;max-width:640px;margin:0 0 18px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;color:var(--mute);font-size:15px}
+tr.h td{font-weight:700}
+figure{margin:0 0 20px}figure img{background:#fff;padding:8px;border:1px solid var(--line);width:100%}figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+.gain{max-width:640px}.gain svg{width:100%;height:auto;display:block;overflow:visible}.gain text{font:13px var(--sa);fill:var(--mute)}.gain .lab{font-size:15px;font-weight:600;fill:var(--ink)}.gain .g{stroke:var(--line)}.gain .rnd{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 5}.gain .mdl{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linejoin:round}.gain .d{fill:var(--hot);stroke:var(--bg);stroke-width:2}.gain .pt{outline:none;cursor:default}.gain .pt:hover .d,.gain .pt:focus-visible .d{stroke:var(--ink)}
+.sq{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;max-width:480px;margin:10px 0 0}.sq i{aspect-ratio:1;border-radius:4px;background:var(--dim)}.sq .on{background:var(--hot)}
+.next{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-weight:600}.next a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:820px){.cards,.led,.swin,.sec,.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:150px}}
+@media(max-width:520px){.gain text{font-size:19px}.gain .lab{font-size:21px}.pics{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}.facts{grid-template-columns:6.5em minmax(0,1fr)}.bars{gap:9px 10px;font-size:14.5px}th,td{padding-inline:4px;font-size:15px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#home">Sohye Yang</a><div><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<main id="v-home">
+ <section class="hero" id="home">
+  <div class="col1"><span class="n">8.32M</span><small>product views, counting each product once per visit</small></div>
+  <div class="right">
+   <div class="intro"><h1>Sohye Yang</h1><p class="key">From hunch to decision</p><p>I used to market on instinct. Now I check the hunch with data, and use what I find to decide what to do next.</p></div>
+   <div class="short">
+    <div><span class="n">924K</span><small>then added to cart</small><i style="height:14.6%"></i></div>
+    <div><span class="n">141K</span><small>then bought, same visit</small><i style="height:2.2%"></i></div>
+   </div>
+  </div>
+ </section>
+ <div class="src"><div class="wrap"><p>From my funnel analysis of a public cosmetics shop dataset. <a href="#funnel">Read how I built it</a></p></div></div>
+
+ <section class="band" id="work"><div class="wrap">
+  <h2>Three questions I worked on</h2>
+  <div class="cards">
+  <a class="card" href="#funnel"><div class="pre"><svg viewBox="0 0 360 210" role="img" aria-label="Seven-day purchase rate: 7.86% for customers who did not return, 18.70% for those who did"><text x="20" y="28" class="t">Bought within seven days</text><line x1="20" x2="340" y1="176" y2="176" class="ax"/><path d="M50 176v-37.0q0-5 5-5h100q5 0 5 5v37.0z" class="b0"/><text x="105" y="124.0" text-anchor="middle" class="v">7.86%</text><text x="105" y="196" text-anchor="middle">Did not return</text><path d="M200 176v-95.0q0-5 5-5h100q5 0 5 5v95.0z" class="b1"/><text x="255" y="66.0" text-anchor="middle" class="v">18.70%</text><text x="255" y="196" text-anchor="middle">Came back</text></svg></div><h3>Where do shoppers stop, and what should a brand fix first?</h3><p class="meta">BDAI data society, team lead</p>
+   <dl><dt>Found</dt><dd>Among customers who left a cart untouched, those who came back bought more than twice as often.</dd><dt>Decision</dt><dd>Proposed one cart reminder, tested first against a group that gets none.</dd></dl><ul class="chips"><li>Funnel analysis</li><li>SQL</li><li>DuckDB</li><li>CRM</li></ul><span class="go">Read the case</span></a>
+  <a class="card" href="#ads"><div class="pre"><svg viewBox="0 0 360 210" role="img" aria-label="Clicks: 74 on all other days, 508 from October 4 to 11"><text x="20" y="28" class="t">Clicks</text><line x1="20" x2="340" y1="176" y2="176" class="ax"/><path d="M50 176v-9.6q0-5 5-5h100q5 0 5 5v9.6z" class="b0"/><text x="105" y="151.4" text-anchor="middle" class="v">74</text><text x="105" y="196" text-anchor="middle">All other days</text><path d="M200 176v-95.0q0-5 5-5h100q5 0 5 5v95.0z" class="b1"/><text x="255" y="66.0" text-anchor="middle" class="v">508</text><text x="255" y="196" text-anchor="middle">Oct 4 to 11</text></svg></div><h3>Can a small ad budget reach companies beyond our network?</h3><p class="meta">Greater Austin Asian Chamber of Commerce, intern</p>
+   <dl><dt>Found</dt><dd>Ads shown only in Austin drew little response. In total, $261 brought 582 clicks but only two inquiries.</dd><dt>Decision</dt><dd>Widened the ads to Houston, Dallas and San Antonio, then rewrote the call to action and the form.</dd></dl><ul class="chips"><li>Google Ads</li><li>GA4</li><li>Geo targeting</li><li>Landing page</li></ul><span class="go">Read the case</span></a>
+  <a class="card" href="#insurance"><div class="pre"><svg viewBox="0 0 360 210" role="img" aria-label="The top 20% of customers by score include 48% of buyers"><text x="20" y="28" class="t">Buyers included</text><line x1="20" x2="340" y1="176" y2="176" class="ax"/><line x1="20" y1="176" x2="340" y2="46" class="rnd"/><polyline class="mdl" points="20,176.0 52,142.8 84,113.3 116,102.3 148,94.9 180,83.8 212,76.4 244,70.8 276,63.5 308,55.2 340,46.0"/><circle cx="84" cy="113.3" r="6" class="d"/><text x="76" y="99.3" text-anchor="middle" class="v">48%</text><text x="84" y="196" text-anchor="middle">Top 20%</text><text x="224.8" y="118.8">Random pick</text></svg></div><h3>Which customers should a travel insurer contact first?</h3><p class="meta">My extension of a class exercise</p>
+   <dl><dt>Found</dt><dd>The 20% of customers with the highest scores included 48% of the buyers.</dd><dt>Decision</dt><dd>With a fixed budget, start from the highest scores. With cheap, unlimited contacts, contact almost everyone.</dd></dl><ul class="chips"><li>Python</li><li>Model validation</li><li>Lift analysis</li><li>Cost scenario</li></ul><span class="go">Read the case</span></a>
+  </div>
+ </div></section>
+
+ <section class="band tint"><div class="wrap">
+  <h2>Before the data, I ran things</h2>
+  <div class="swin">
+   <div><span class="big">530</span><h3>members in a club I started</h3><p>SWIN brings international and Korean students at Sungshin together. There was no club like it, so I founded it and led it for two years. Members join cultural trips and small interest groups, and we used feedback from each activity to plan the next one.</p><ul class="chips"><li>Cultural trips</li><li>Interest groups</li><li>Four departments</li><li>Member feedback</li></ul><p>The club is still running without me. <a href="https://www.instagram.com/sungshin_swin/">See SWIN on Instagram</a></p></div>
+   <div class="pics"><figure><img src="img/swin-talk.jpg" alt="Sohye Yang speaking at a lectern, beside a slide that says what matters more than language is the willingness to connect" width="1206" height="801"><figcaption>Presenting what SWIN stands for</figcaption></figure><figure><img src="img/swin-party.jpg" alt="Korean and international students making heart shapes at a Christmas gathering" width="1206" height="804"><figcaption>A Christmas gathering</figcaption></figure><figure><img src="img/swin-2024.jpg" alt="A small group of students in a lecture hall, turned toward a speaker standing in the aisle" width="1206" height="803"><figcaption>A meeting in March 2024</figcaption></figure><figure><img src="img/swin-2025.jpg" alt="A lecture hall filled with students posing for a group photo" width="1206" height="803"><figcaption>March 2025, one year later</figcaption></figure></div>
+  </div>
+  <dl class="led">
+    <div><dt>SnapTree, co-founder</dt><dd>Our foldable Christmas tree reached 508% of its funding goal in seven days. We sold 12 trees, and my cost sheet shows how fast a margin shrinks when the order is small. <a href="#snaptree">What I learned from it</a></dd></div>
+    <div><dt>Central Texas-Korea Summit, business development intern</dt><dd>I helped coordinate speakers, sponsors and promotion for a summit run by three chambers, and analyzed 160 survey responses for its impact report. Registrations grew 40% on the year before.</dd></div>
+    <div><dt>PTKOREA, intern on the Samsung Electronics account</dt><dd>I worked with more than 20 overseas Samsung offices to adapt the SmartThings website for each market, and checked pages with developers before launch.</dd></div>
+  </dl>
+ </div></section>
+
+ <section class="band" id="about"><div class="wrap about">
+  <img src="img/me.jpg" alt="Portrait of Sohye Yang" width="800" height="961">
+  <div><h2>About me</h2>
+   <p>I started as a marketer who trusted instinct. Then big numbers began to mislead me. Our SnapTree page showed 62 supporters, but we had sold 12 trees. My ads brought 582 clicks, but only two inquiries.</p>
+   <p>To see behind numbers like these, I taught myself SQL and Python, joined a data society, and took courses in statistics, engineering mathematics and AI modeling.</p>
+   <p><strong>For me, an analysis is finished when someone can decide with it.</strong> A small dataset that improves one decision is worth more than a large one that changes nothing. I want to bring what I find to the table and talk it through.</p>
+   <p>Next I want to learn to test causes, so I can tell which change made the difference.</p>
+   <dl class="facts">
+    <dt>Education</dt><dd>Sungshin Women's University, Global Business and Media Communication (double major), 4.32 / 4.5, first in the department in two semesters</dd>
+    <dt>Exchange</dt><dd>North Park University, Chicago, spring 2023</dd>
+    <dt>Tools</dt><dd>SQL (DuckDB), Python (pandas, scikit-learn), Google Ads, GA4, Tableau, Excel</dd>
+    <dt>Languages</dt><dd>Korean, English</dd>
+   </dl></div>
+ </div></section>
+</main>
+
+<main id="v-funnel" class="case" hidden>
+ <header><div class="wrap"><h1>Where do shoppers stop, and what should a brand fix first?</h1>
+  <p class="lede">A marketing lead has one CRM budget for next month. We used five months of behavior logs from a cosmetics shop to decide where it should go first.</p>
+  <ul class="chips"><li>Funnel analysis</li><li>SQL</li><li>DuckDB</li><li>CRM</li></ul>
+  <div class="role"><div><b>My part</b>Team lead. I built the view-to-cart funnel, helped analyze unbought carts, wrote the strategy proposal and gave the final talk.</div><div><b>Done by the team</b>Repeat purchase and survival analysis, data preparation, and the dashboard, which a teammate built.</div><div><b>Context</b>BDAI data society, team of four, September to October 2026. SQL in DuckDB, on Google Colab.</div></div></div></header>
+ <div class="band nums"><div class="wrap"><div><b>19.6M</b><span>events, October 2019 to February 2020</span></div><div><b>1.64M</b><span>active customers</span></div><div><b>6.74%</b><span>of them bought something</span></div></div></div>
+ <div class="band"><div class="wrap">
+  <section class="sec"><h2>Question</h2><div><p>The shop's conversion is low, but that does not say what to fix. We split the journey into three parts: before the cart, after the cart, and after the first purchase. I took the first and worked on the second.</p></div></section>
+  <section class="sec"><h2>Data and method</h2><div><ul>
+   <li>Public Kaggle data, "eCommerce Events History in Cosmetics Shop", with view, cart, remove and purchase events.</li>
+   <li>I followed the same product within the same visit, so a cart add counts only if it came after a view of that product in that visit.</li>
+   <li>For unbought carts, we changed the unit to the customer and checked for a purchase within seven days of the first add.</li></ul>
+<pre><code>-- Illustrative query, rewritten for this page
+WITH steps AS (
+  SELECT user_id, user_session, product_id,
+    MIN(event_time) FILTER (event_type = 'view')     AS viewed,
+    MIN(event_time) FILTER (event_type = 'cart')     AS carted,
+    MIN(event_time) FILTER (event_type = 'purchase') AS bought
+  FROM events
+  GROUP BY ALL
+)
+SELECT
+  COUNT(viewed)                                        AS views,
+  COUNT(*) FILTER (viewed &lt; carted)                    AS carts,
+  COUNT(*) FILTER (viewed &lt; carted AND carted &lt; bought) AS purchases
+FROM steps;</code></pre></div></section>
+  <section class="sec"><h2>What I found</h2><div>
+   <h3>Most products are lost before the cart</h3><p class="sub">Share of the previous step, same product and same visit</p>
+   <div class="bars" data-max="20" data-b="View to cart|11.10|1;Cart to purchase|15.31"></div>
+   <p>About 7.4 million of these product views never led to a cart.</p>
+   <h3>Higher-priced products were added to carts less often</h3><p class="sub">Products split into three equal price groups</p>
+   <div class="two"><div><p class="sub">View to cart</p><div class="bars" data-max="22" data-b="Low|13.50;Middle|11.93;High|8.41|1"></div></div><div><p class="sub">Cart to purchase</p><div class="bars" data-max="22" data-b="Low|15.32;Middle|14.27;High|16.62|1"></div></div></div>
+   <p>After the cart, the pattern did not repeat. The highest price group was bought slightly more often once it was in a cart. This shows a link with price, not that price was the cause.</p>
+   <h3>Repeated views signal interest</h3><p class="sub">View-to-cart rate by number of views of the same product in a visit</p>
+   <div class="bars" data-max="48" data-b="1 view|9.55;2 views|20.62;3 to 4 views|30.24;5 or more|36.26|1"></div>
+   <h3>Most unbought carts are never touched again</h3>
+   <p>Of 384,380 customers who added something, 77.65% did not buy within seven days. Of those, 72.6% left the cart exactly as it was. Among all customers with untouched carts, those who came back to the site bought more often.</p><p class="sub">Seven-day purchase rate, customers with untouched carts</p>
+   <div class="bars" data-max="26" data-b="Did not return|7.86;Returned|18.70|1"></div></div></section>
+  <section class="sec"><h2>Limits</h2><div><ul>
+   <li>These are observed patterns. Customers who return may already want the product more, so the gap is not the effect of a reminder.</li>
+   <li>The funnel depends on event order. If order is ignored, the two steps look almost the same (14.99% and 14.84%).</li>
+   <li>The data has no order number, quantity, currency or traffic source, and nothing before October 2019.</li></ul></div></section>
+  <section class="sec"><h2>What I would do</h2><div><p>Start with one reminder to customers who left a cart untouched. It opens the cart directly and offers no discount. Split customers at random into no message, one hour and 24 hours, then compare seven-day purchase rates.</p>
+   <div class="note"><p><strong>What it could be worth, as an assumption only.</strong> In the data, 216,603 customers left a cart untouched and did not buy within seven days. If 5% of them bought, that would be about 10,800 customers, and the share of active customers who bought would rise from 6.74% to about 7.4%. Nothing has been tested yet, which is why the experiment comes first.</p></div></div></section>
+  <div class="next"><a href="#work">All projects</a><a href="#ads">Next: the Google Ads pilot</a></div>
+ </div></div>
+</main>
+
+<main id="v-ads" class="case" hidden>
+ <header><div class="wrap"><h1>Can a small ad budget reach companies beyond our network?</h1>
+  <p class="lede">The Greater Austin Asian Chamber of Commerce was recruiting Texas companies for Access Korea, a business delegation. It had no dedicated page and no way to measure interest from people it did not already know.</p>
+  <ul class="chips"><li>Google Ads</li><li>GA4</li><li>Geo targeting</li><li>Landing page</li></ul>
+  <div class="role"><div><b>My part</b>I proposed the pilot, built the landing page with AI tools, set up GA4, ran the ads and wrote the report.</div><div><b>Context</b>Business Development Intern, Austin, Texas, April to early October 2026. The ads ran from September 21 to October 25, and I sent the final report after that.</div><div><b>Tools</b>Google Ads, GA4, Claude for building the page.</div></div></div></header>
+ <div class="band nums"><div class="wrap"><div><b>$261</b><span>total ad spend</span></div><div><b>582</b><span>clicks</span></div><div><b>2</b><span>inquiries: one about the 2027 trip, one partnership offer</span></div></div></div>
+ <div class="band"><div class="wrap">
+  <section class="sec"><h2>Question</h2><div><p>Would companies we had never met respond to an ad for a trade delegation, and where in Texas would they be?</p></div></section>
+  <section class="sec"><h2>What I tried</h2><div><ul>
+   <li>Started with ads in Greater Austin only, where the chamber already works. There was little response.</li>
+   <li>Reviewed the results and widened the ads to Houston, Dallas and Fort Worth, and San Antonio.</li>
+   <li>Saw clicks but few inquiries, so I changed the button from "Join the Next Delegation" to "Register Your Interest" and let people choose this year, next year or a partnership.</li></ul></div></section>
+  <section class="sec"><h2>What happened</h2><div>
+   <h3>Most clicks came after we widened the area</h3><p class="sub">Clicks in each period</p>
+   <div class="bars" data-max="640" data-u="" data-b="All other days|74;October 4 to 11|508|1"></div>
+   <figure><img src="img/ads-daily.jpg" alt="Google Ads line chart of daily clicks and impressions, October 4 to 11, 2026, with a peak late in the week" width="990" height="198"><figcaption>Google Ads, October 4 to 11, 2026. Clicks in blue (left scale), impressions in red (right scale). 508 clicks from 24.7K impressions at $0.43 a click.</figcaption></figure>
+   <h3>People 65 and over clicked most often</h3><p class="sub">Share of ad views that led to a click, by age. The average was 2.1%.</p>
+   <div class="bars" data-max="4.8" data-b="18 to 24|1.0;25 to 34|2.1;35 to 44|2.1;45 to 54|1.8;55 to 64|2.4;65 and over|3.6|1"></div>
+   <p>People aged 45 and over made 57% of all clicks, and one third came from the 65 and over group alone.</p>
+   <h3>Meeting people was the strongest message</h3>
+   <p>One line, "Connect with leading Korean executives and government partners", brought in more than half of all visits. I advised the chamber to describe each trip by who companies will meet.</p></div></section>
+  <section class="sec"><h2>Limits</h2><div><ul>
+   <li>A US technology company asked about the 2027 trip, and a consulting firm in Vietnam offered to partner. Neither was for the October delegation, so the pilot did not fill seats on that trip.</li>
+   <li>Area, budget and timing changed together. I cannot say the wider area alone caused the increase.</li>
+   <li>Each inquiry cost about $130, but two are too few to predict what the next one would cost.</li>
+   <li>Google chose where and to whom each ad was shown. The age and message results are patterns, not a controlled test.</li></ul></div></section>
+  <section class="sec"><h2>What I would do</h2><div><p>In my final report I advised the chamber to start three to four months before a trip, partner with groups in Houston and Dallas, and lead with the meetings. To learn which city really responds best, I would also run them side by side with equal budgets and count inquiries rather than clicks.</p><p><a href="https://accessasia.co/delegations/access-korea-2026">See the Access Korea page</a></p></div></section>
+  <div class="next"><a href="#funnel">Previous: the shopping funnel</a><a href="#insurance">Next: travel insurance</a></div>
+ </div></div>
+</main>
+
+<main id="v-insurance" class="case" hidden>
+ <header><div class="wrap"><h1>Which customers should a travel insurer contact first?</h1>
+  <p class="lede">This started as a class exercise. The course gave us the dataset and the first models. I extended it to check whether the results hold up, and to turn a score into a decision.</p>
+  <ul class="chips"><li>Python</li><li>Model validation</li><li>Lift analysis</li><li>Cost scenario</li></ul>
+  <div class="role"><div><b>My extension</b>Stricter validation, a model comparison, and two targeting decisions: a cost scenario and a fixed budget.</div><div><b>From the course</b>The dataset, basic cleaning and the first classification models. Big Data Analysis and AI Modeling, Seoul Cyber University, fall 2026.</div><div><b>Tools</b>Python, pandas, scikit-learn, AI-assisted coding.</div></div></div></header>
+ <div class="band nums"><div class="wrap"><div><b>20%</b><span>of customers selected in a simulation, 79 of 396</span></div><div><b>48%</b><span>of buyers were in that group, 68 of 141</span></div><div><b>2.4x</b><span>as many buyers as a random pick</span></div></div></div>
+ <div class="band"><div class="wrap">
+  <section class="sec"><h2>Question</h2><div><p>Contacting everyone costs money. Can a model help choose whom to contact, and can we trust its score?</p></div></section>
+  <section class="sec"><h2>Data and method</h2><div><ul>
+   <li>1,987 customers after cleaning, 36% of them buyers. Seven features, including age, income, family size and travel history. I left out chronic disease because health data should not drive marketing.</li>
+   <li>One fifth of the customers was set aside until the end. Models and cutoffs were chosen on the rest, with five-fold validation.</li>
+   <li>Customers with identical profiles always stayed on the same side of a split, and scaling was learned from training data only.</li></ul></div></section>
+  <section class="sec"><h2>What I found</h2><div>
+   <h3>The stricter test lowered the scores</h3>
+   <p>In the class setup, 62% of test customers had an identical profile in the training data, which can make the test too easy. That split suggested a random forest finds 61% of buyers. Averaged over five random splits it found 57%, and with identical profiles kept together, 54%. The table shows this last, strictest test.</p>
+   <table><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th></tr></thead><tbody><tr><td>Random forest</td><td>81.8%</td><td>91.4%</td><td>54.1%</td></tr><tr class="h"><td>Neural network</td><td>81.3%</td><td>84.4%</td><td>58.5%</td></tr><tr><td>Logistic regression</td><td>77.7%</td><td>78.4%</td><td>51.3%</td></tr><tr><td>Always "won't buy"</td><td>64.2%</td><td>none</td><td>0%</td></tr></tbody></table>
+   <p>I had chosen average precision as the deciding measure, because it rewards putting buyers at the top of the list. The first two models tied at 76.5%, and logistic regression reached 71%. The neural network was ahead only beyond the second decimal, so I used it, but the choice hardly matters.</p>
+   <h3>With a fixed budget, the model helps</h3>
+   <p>Suppose the team can contact only one customer in five. A random pick of 79 customers would include about 28 buyers. The 79 with the highest scores included 68.</p>
+   <figure class="gain"><svg viewBox="0 0 600 340" role="img" aria-label="Cumulative gains curve. Contacting the top 20% by score reaches 48% of buyers, against 20% for a random pick."><line x1="46" x2="586" y1="296" y2="296" class="g"/><text x="38" y="300" text-anchor="end">0%</text><line x1="46" x2="586" y1="228.5" y2="228.5" class="g"/><text x="38" y="232.5" text-anchor="end">25%</text><line x1="46" x2="586" y1="161" y2="161" class="g"/><text x="38" y="165" text-anchor="end">50%</text><line x1="46" x2="586" y1="93.5" y2="93.5" class="g"/><text x="38" y="97.5" text-anchor="end">75%</text><line x1="46" x2="586" y1="26" y2="26" class="g"/><text x="38" y="30" text-anchor="end">100%</text><text x="46" y="318" text-anchor="middle">0%</text><text x="154" y="318" text-anchor="middle">20%</text><text x="262" y="318" text-anchor="middle">40%</text><text x="370" y="318" text-anchor="middle">60%</text><text x="478" y="318" text-anchor="middle">80%</text><text x="586" y="318" text-anchor="middle">100%</text><line x1="46" y1="296" x2="586" y2="26" class="rnd"/><polyline points="46,296.0 100,227.1 154,165.9 208,142.9 262,127.5 316,104.6 370,89.2 424,77.6 478,62.4 532,45.2 586,26.0" class="mdl"/><text x="156.7" y="144.8" text-anchor="end" class="lab">Top 20%: 48%</text><text x="289" y="98.9" text-anchor="end" class="lab">Model</text><text x="348.4" y="190.7" class="lab">Random pick</text><g class="pt" tabindex="0" data-t="Top 10%: 25.5% of buyers, 2.5x random"><circle cx="100" cy="227.1" r="16" fill="transparent"/><circle cx="100" cy="227.1" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 20%: 48.2% of buyers, 2.4x random"><circle cx="154" cy="165.9" r="16" fill="transparent"/><circle cx="154" cy="165.9" r="6" class="d"/></g><g class="pt" tabindex="0" data-t="Top 30%: 56.7% of buyers, 1.9x random"><circle cx="208" cy="142.9" r="16" fill="transparent"/><circle cx="208" cy="142.9" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 40%: 62.4% of buyers, 1.6x random"><circle cx="262" cy="127.5" r="16" fill="transparent"/><circle cx="262" cy="127.5" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 50%: 70.9% of buyers, 1.4x random"><circle cx="316" cy="104.6" r="16" fill="transparent"/><circle cx="316" cy="104.6" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 60%: 76.6% of buyers, 1.3x random"><circle cx="370" cy="89.2" r="16" fill="transparent"/><circle cx="370" cy="89.2" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 70%: 80.9% of buyers, 1.2x random"><circle cx="424" cy="77.6" r="16" fill="transparent"/><circle cx="424" cy="77.6" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 80%: 86.5% of buyers, 1.1x random"><circle cx="478" cy="62.4" r="16" fill="transparent"/><circle cx="478" cy="62.4" r="4" class="d"/></g><g class="pt" tabindex="0" data-t="Top 90%: 92.9% of buyers, 1.0x random"><circle cx="532" cy="45.2" r="16" fill="transparent"/><circle cx="532" cy="45.2" r="4" class="d"/></g><text x="316" y="337" text-anchor="middle">Customers selected, highest score first</text></svg><figcaption aria-live="polite">Share of buyers included, 396 held-out customers. Point at a dot for its value.</figcaption></figure>
+   <table><thead><tr><th>Selected</th><th>Buyers included, validation</th><th>Buyers included, final test</th><th>Against random, final test</th></tr></thead><tbody><tr><td>Top&nbsp;10%</td><td>25.8%</td><td>25.5%</td><td>2.5x</td></tr><tr class="h"><td>Top&nbsp;20%</td><td>49.4%</td><td>48.2%</td><td>2.4x</td></tr><tr><td>Top&nbsp;30%</td><td>63.4%</td><td>56.7%</td><td>1.9x</td></tr></tbody></table>
+   <p>The top 10% and 20% held up on customers the model had never seen. The top 30% was weaker than validation suggested.</p>
+   <h3>With cheap contacts and no limit, it adds little</h3><p class="sub">Assumed value on 396 held-out customers, in million won. Each contact costs 5,000 won and each buyer reached is worth 30,000 won.</p>
+   <div class="bars" data-max="3" data-u="" data-b="Usual cutoff, 92 contacts|1.76;Everyone, 396 contacts|2.25;Chosen cutoff, 380 contacts|2.33|1"></div>
+   <p>The best cutoff skipped only 16 people. When reaching a buyer is worth six times the cost of a contact, contacting almost everyone makes sense.</p>
+   <h3>With expensive contacts, it matters</h3><p class="sub">Contacts at the best cutoff, out of 1,591 customers used for development</p>
+   <div class="bars" data-max="1900" data-u="" data-b="5,000 won a contact|1481;10,000 won a contact|417|1"></div></div></section>
+  <section class="sec"><h2>Limits</h2><div><ul>
+   <li>I added the fixed-budget analysis after seeing the final test results, so it is exploratory. Tied scores at the top 20% line can move the count between 67 and 68.</li>
+   <li>This is a simulation on past data. No customer was contacted.</li>
+   <li>The costs and values are my assumptions, not an insurer's figures.</li>
+   <li>The data shows who bought, not who bought because of a contact.</li>
+   <li>Identical profiles may be different people. There is no customer ID to check.</li></ul></div></section>
+  <section class="sec"><h2>What I would do</h2><div><p>Ask first what a contact costs and how many the team can make. If contacts are cheap and unlimited, contact almost everyone. If the budget is fixed, start from the highest scores. Then pilot the score with a random group that gets no contact, and measure the extra sales.</p></div></section>
+  <div class="next"><a href="#ads">Previous: the Google Ads pilot</a><a href="#work">All projects</a></div>
+ </div></div>
+</main>
+
+<main id="v-snaptree" class="case" hidden>
+ <header><div class="wrap"><h1>SnapTree: what 508% funded did not tell us</h1>
+  <p class="lede">A friend and I made a Christmas tree that opens in seconds, because we were tired of leaving ours in the box. We used crowdfunding to test demand before the season.</p>
+  <ul class="chips"><li>Crowdfunding</li><li>Pricing</li><li>Cost analysis</li><li>Supply chain</li></ul>
+  <div class="role"><div><b>My part</b>Co-founder. Sourcing, budgeting, pricing, the product page, marketing and delivery problems.</div><div><b>When</b>March to December 2025. The campaign had a three-day preview and seven days of funding, and closed on November 17.</div><div><b>Why it is here</b>It showed me why a business needs analysis before it needs more sales.</div></div></div></header>
+ <div class="band nums"><div class="wrap"><div><b>508%</b><span>of our funding goal in seven days</span></div><div><b>2.54M</b><span>won raised</span></div><div><b>12</b><span>trees sold, of 15 ordered</span></div></div></div>
+ <div class="band"><div class="wrap">
+  <section class="sec"><h2>Testing demand</h2><div>
+   <figure><img src="img/snaptree-wadiz.jpg" alt="SnapTree crowdfunding page: a lit Christmas tree with red ribbon, 508% funded, more than $2K raised, 62 supporters" width="1800" height="631"><figcaption>Our finished campaign on Wadiz, a Korean crowdfunding site</figcaption></figure>
+   <ul><li>Asked a factory in China for a quote on 200 trees, then ordered 15 because time was short.</li><li>Built the product page and used short videos and Instagram ads to look for early interest.</li><li>Opened for only seven days, so that trees could still arrive for the season. For one week it was a good response, and we cannot know how many more people a longer campaign would have reached.</li></ul></div></section>
+  <section class="sec"><h2>What the numbers hid</h2><div>
+   <h3>The goal was small</h3><p class="sub">In thousand won</p>
+   <div class="bars" data-max="3200" data-u="" data-b="Funding goal|500;Raised|2540|1"></div>
+   <h3>Supporters were not all buyers</h3><p class="sub">The page counted people who signed to support us together with people who paid</p>
+   <div class="bars" data-max="80" data-u="" data-b="Supporters on the page|62;Gave about 5,000 won|13;Trees sold|12|1"></div>
+   <h3>We sold 12 of the 15 trees we ordered</h3><div class="sq" role="img" aria-label="12 of 15 trees sold"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div></section>
+  <section class="sec"><h2>Pricing and cost</h2><div>
+   <p>Before ordering, I built a spreadsheet to see what one tree would really cost at different volumes. It covered factory quotes, shipping, storage, platform fees, certification and marketing.</p>
+   <h3>A smaller order cut the expected margin by about half or more</h3><p class="sub">Expected margin on the basic set, by selling price in won</p>
+   <div class="two"><div><p class="sub">If we made 200 trees</p><div class="bars" data-max="55" data-b="219,900|34.4|1;209,900|31.3|1;189,900|24.1|1"></div></div><div><p class="sub">If we made 50 trees</p><div class="bars" data-max="55" data-b="219,900|17.5;209,900|13.6;189,900|4.5"></div></div></div>
+   <h3>The factory price was not the reason</h3><p class="sub">Planned cost per tree, basic set, in won</p>
+   <table><thead><tr><th>Cost</th><th>200 trees</th><th>50 trees</th></tr></thead><tbody><tr><td>Tree and bag</td><td>59,907</td><td>61,270</td></tr><tr class="h"><td>Photos, certification, ads and other fixed costs</td><td>7,827</td><td>31,307</td></tr><tr class="h"><td>Spare adapters, from a 300-piece minimum order</td><td>1,370</td><td>13,766</td></tr><tr class="h"><td>Shipping from suppliers</td><td>8,100</td><td>19,501</td></tr><tr><td>Outside warehouse</td><td>11,500</td><td>0</td></tr><tr><td>Freight, delivery, platform fee and other</td><td>55,507</td><td>55,507</td></tr><tr class="h"><td>Total</td><td>144,211</td><td>181,351</td></tr></tbody></table>
+   <p>The tree itself cost almost the same. Costs that do not shrink with the order did the damage, even after we removed the outside warehouse to save money.</p>
+   <h3>What the real order cost</h3><p class="sub">Cost per tree for the 15 we ordered, in won</p>
+   <div class="bars" data-max="75000" data-u="" data-b="Tree|51900|1;Shipping|27300;Bag|5000"></div>
+   <p>Each tree cost about 84,200 won to bring in, so a sale at 189,900 to 219,900 won left room. The problem was volume. We raised 2.54 million won, including about 65,000 won from people who gave without buying a tree, and spent about 1.26 million on the 15 trees. The remaining 1.28 million was less than the 1.57 million I had planned for fixed costs, before platform fees and local delivery.</p>
+   <div class="note"><p>The 200 and 50 tree figures are my plans. The real order uses the price we paid, 253 yuan a tree, at about 205 won to the yuan. Fixed costs are planned, not final.</p></div></div></section>
+  <section class="sec"><h2>What went wrong</h2><div><p>I underestimated production and delivery time. Customs slowed down at the end of the year and most stock arrived just before Christmas. We sent parcels straight from customs to customers, and I delivered some trees myself, but there was little time left to sell the rest.</p></div></section>
+  <section class="sec"><h2>What I would do now</h2><div><ul><li><strong>Demand:</strong> count orders, not the funding percentage or the number of supporters.</li><li><strong>Profit:</strong> test the margin at the smallest likely volume before setting a discount.</li><li><strong>Timing:</strong> plan backwards from the last useful delivery date, with room for customs delays and a longer campaign.</li></ul></div></section>
+  <div class="next"><a href="#work">All projects</a></div>
+ </div></div>
+</main>
+
+<footer class="band" id="contact"><div class="wrap"><h2>Contact</h2>
+ <p><a href="mailto:sohye.yang1@gmail.com">sohye.yang1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/sohye-yang/">linkedin.com/in/sohye-yang</a></p></div></footer>
+
+<script>
+{
+ for(const e of document.querySelectorAll('.bars')){
+  const u=e.dataset.u??'%';
+  e.innerHTML=e.dataset.b.split(';').map(r=>{const [n,v,h]=r.split('|');return `<span>${n}</span><div class="${h?'h':''}"><i style="width:${v/e.dataset.max*100}%"></i><b>${u?v+u:v>999?(+v).toLocaleString("en"):v}</b></div>`}).join('');
+ }
+ const cap=document.querySelector('.gain figcaption'),c0=cap.textContent;
+ for(const p of document.querySelectorAll('.gain .pt')){for(const e of ['pointerenter','focus'])p.addEventListener(e,()=>cap.textContent=p.dataset.t);for(const e of ['pointerleave','blur'])p.addEventListener(e,()=>cap.textContent=c0)}
+ const V=['funnel','ads','insurance','snaptree'];
+ const show=()=>{
+  const h=location.hash.slice(1),v=V.includes(h)?h:'home',shared=h==='contact';
+  if(!shared)for(const n of ['home',...V])document.getElementById('v-'+n).hidden=n!==v;
+  const t=v==='home'||shared?document.getElementById(h):null;
+  t?t.scrollIntoView():scrollTo(0,0);
+ };
+ addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
